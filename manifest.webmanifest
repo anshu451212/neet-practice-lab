@@ -1,9 +1,9 @@
 {
-  "name": "NEET Practice Lab",
+  "name": "NEET Practice Lab 2.0",
   "short_name": "NEET Lab",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#101827",
+  "background_color": "#0d1020",
+  "theme_color": "#6257e8",
   "icons": []
 }
