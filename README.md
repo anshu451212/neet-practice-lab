@@ -1,33 +1,30 @@
-# NEET Practice Lab 2.0
+# NEET Practice Lab 2.1 — Complete replacement package
 
-Android-first installable web app for personal NEET practice.
+This package contains the complete six-file GitHub Pages project: modern mobile-first interface, app shell, Firebase config template, Firestore rules, and service worker.
 
-## Publish on GitHub Pages
-1. Replace the old repository files with `index.html`, `manifest.webmanifest`, and `sw.js` from this package.
-2. Commit changes to the `main` branch, repository root.
-3. Keep GitHub Pages set to Deploy from branch → `main` → `/(root)`.
-4. Open `https://YOUR-USERNAME.github.io/neet-practice-lab/` in Chrome and use ⋮ → Add to Home screen.
+## Replace the repository files
+1. Download and extract this ZIP on your Android device or computer.
+2. Open your GitHub repository `Anshu451212/neet-practice-lab`.
+3. Replace the repository-root files with the six files from this folder. Upload all six files together and allow GitHub to replace files with the same names.
+4. Before committing, open `firebase-config.js` and put back your own Firebase Web App values from Firebase Console → Project settings → Your apps. The included file is only a placeholder template.
+5. Commit the changes to the branch/folder used by GitHub Pages (usually `main` and `/root`).
+6. Open your GitHub Pages app and refresh. If the old interface remains, clear the site's cached data or unregister the old service worker, then reload.
 
-## Included
-- Responsive mobile-first interface with light/dark/system theme
-- Dashboard, question bank, timed CBT, question palette, mark for review
-- NEET +4/−1 and custom marking
-- Per-question active-page timing, total question time, result review
-- Subject accuracy analytics and JSON backup/restore
-- PDF library with browser-side text extraction for text-based PDFs
-- Prompt builder for manual AI question generation (no AI API key or paid API embedded)
+## Files included
+- `index.html` — modern interface and app logic
+- `manifest.webmanifest` — installable web app metadata
+- `sw.js` — service worker and cache
+- `firebase-config.js` — Firebase Web App config template (must be filled with your project values)
+- `firestore.rules` — per-user Firestore rules
+- `README.md` — setup instructions
 
-## Important limitations
-- This is a free starter app, not a full native Android app.
-- Data is stored in the browser on the device. Clearing browser storage can erase it; export regular backups.
-- PDFs are stored locally in browser storage. Large PDFs may exceed browser storage limits.
-- Scanned/image-only PDFs need OCR; OCR is not included.
-- PDF.js loads from a CDN, so PDF extraction needs internet.
-- AI question generation is a manual copy/paste workflow. No AI model is embedded.
-- Google sign-in and Firestore backup are inactive until Firebase is configured below.
-- This app does not train an AI model on your data.
+## Firebase setup reminders
+- Enable Google in Firebase Authentication.
+- Add your GitHub Pages hostname to Firebase Authentication → Settings → Authorized domains.
+- Create Firestore and publish the included rules.
+- Keep your real Firebase Web App config in `firebase-config.js`. Firebase web config is intended for client apps; never upload service-account JSON or admin credentials.
 
-## Firebase Google login + Firestore cloud sync
-The build supports optional Google sign-in and Firestore backup. To activate them: (1) create a Firebase project, (2) add a Web app, (3) enable Google under Authentication → Sign-in method, (4) create a Firestore database, (5) paste the Web App config into `firebase-config.js`, replacing the placeholder values, (6) add your GitHub Pages domain under Authentication → Settings → Authorized domains, and (7) publish the rules in `firestore.rules` from Firestore → Rules. Then upload `firebase-config.js` too. Sign in and use Settings → Sync now. Sync currently backs up question bank, test history and settings; PDF files remain on the device. Never publish service-account keys or admin credentials in this repository. Firebase browser config is not a secret, but Firestore security rules must restrict each user to their own data. Firebase free-tier quotas and terms can change.
+## Data and PDF note
+PDF files remain stored locally in the browser on the device. The existing cloud sync backs up supported app data such as questions, tests, and settings; it does not upload the PDF binaries. PDF.js and Tesseract OCR require an internet connection to load their libraries on first use. Browser storage can be cleared by the user or browser, so export backups regularly.
 
-A production-ready cloud-sync implementation should be added only after the Firebase project details and security rules are reviewed. Do not put private API keys or service-account JSON in client code.
+This is an Android-friendly installable web app hosted on GitHub Pages, not a native APK. Firebase free-tier quotas and terms may change.
