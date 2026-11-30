@@ -1,4 +1,4 @@
-# NEET Practice Lab 2.1 — Complete replacement package
+# NEET Practice Lab 2.2 — Complete replacement package
 
 This package contains the complete six-file GitHub Pages project: modern mobile-first interface, app shell, Firebase config template, Firestore rules, and service worker.
 
@@ -28,3 +28,6 @@ This package contains the complete six-file GitHub Pages project: modern mobile-
 PDF files remain stored locally in the browser on the device. The existing cloud sync backs up supported app data such as questions, tests, and settings; it does not upload the PDF binaries. PDF.js and Tesseract OCR require an internet connection to load their libraries on first use. Browser storage can be cleared by the user or browser, so export backups regularly.
 
 This is an Android-friendly installable web app hosted on GitHub Pages, not a native APK. Firebase free-tier quotas and terms may change.
+
+
+Visual redesign: a distinct deep-green and mint study workspace, large welcome banner, cleaner action tiles, revised cards and mobile navigation. Existing application logic and feature IDs are retained.

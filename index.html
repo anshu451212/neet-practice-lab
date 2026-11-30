@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101322"><meta name="description" content="NEET Practice Lab — tests, PDFs and performance analytics">
 <link rel="manifest" href="manifest.webmanifest">
-<title>NEET Practice Lab 2.1</title>
+<title>NEET Practice Lab 2.2</title>
 <style>
 :root{--bg:#f4f6fb;--panel:#fff;--panel2:#f0f2f8;--text:#171a2b;--muted:#70768b;--line:#e4e7f0;--accent:#6257e8;--accent2:#8a7fff;--good:#159b72;--bad:#d94e62;--warn:#d38b27;--shadow:0 12px 34px #252b5010}
 [data-theme=dark]{--bg:#0d1020;--panel:#171b2e;--panel2:#20253b;--text:#f3f4fc;--muted:#a0a6bc;--line:#2b3048;--accent:#9288ff;--accent2:#b0a8ff;--good:#45c89d;--bad:#ff7386;--warn:#f1b85e;--shadow:0 12px 34px #0003}
@@ -24,11 +24,27 @@ aside{padding:26px 14px;background:var(--panel);border-right:1px solid var(--lin
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 
 </style>
+<style>
+/* 2.2 visual rebuild: warm paper + deep ink + electric mint, with a distinct dashboard composition */
+:root{--bg:#f3f5f2;--panel:#ffffff;--panel2:#edf2ee;--text:#17231f;--muted:#718078;--line:#dfe8e2;--accent:#087f68;--accent2:#32b99a;--good:#0b946f;--bad:#d44e61;--warn:#b9781d;--shadow:0 16px 42px rgba(21,55,43,.075)}
+[data-theme=dark]{--bg:#0b1715;--panel:#12221f;--panel2:#1a302b;--text:#eff8f3;--muted:#9bb0a7;--line:#29423a;--accent:#4bd2ae;--accent2:#8be5c8;--good:#55d6aa;--bad:#ff7e8d;--warn:#f1bd68;--shadow:0 18px 44px rgba(0,0,0,.24)}
+body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.2px}
+.app{max-width:1600px}.top{height:78px;padding:0 clamp(18px,4vw,58px);background:var(--panel);border:0;box-shadow:0 1px 0 var(--line)}
+.logo{width:44px;height:44px;border-radius:15px;background:#102c25;box-shadow:0 8px 18px rgba(8,127,104,.2);font-size:20px}.brand{font-size:16px}.brand small{letter-spacing:1.25px;color:var(--muted)}
+.layout{grid-template-columns:252px minmax(0,1fr);min-height:calc(100vh - 78px)}aside{padding:30px 18px;background:var(--panel);border-right:1px solid var(--line)}.navlabel{padding:8px 13px 14px;letter-spacing:1.8px}.nav{gap:8px}.nav button{padding:14px 15px;border-radius:14px;font-size:14px;color:var(--muted)}.nav button.active,.nav button:hover{background:var(--panel2);color:var(--accent);box-shadow:none}.nav button.active{font-weight:800}.sidecard{margin:36px 3px 0;padding:20px;border-radius:20px;background:#102c25;box-shadow:0 14px 28px rgba(16,44,37,.2)}.sidecard b{font-size:16px}.sidecard p{line-height:1.6}.sidecard button{border-radius:12px;padding:11px 14px}
+.main{padding:clamp(20px,3.5vw,48px);max-width:1320px;width:100%;margin:0 auto}.heading{align-items:center;margin-bottom:28px}.heading>div:first-child{padding:22px 26px;border-radius:22px;background:linear-gradient(115deg,#102c25 0%,#155a49 62%,#087f68 100%);color:#fff;flex:1;min-height:145px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}.heading>div:first-child:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff24;border-radius:50%;right:8%;top:-95px;box-shadow:0 0 0 28px #ffffff0a,0 0 0 58px #ffffff08}.heading .eyebrow{color:#9cebd4;position:relative;z-index:1}.heading .h1{font-size:clamp(25px,3vw,36px);letter-spacing:-1.2px;color:#fff;position:relative;z-index:1}.heading .sub{color:#d2e9df;position:relative;z-index:1}.heading>.btn{flex:none;min-height:48px;padding-inline:20px}
+.h1{font-size:30px;letter-spacing:-1px}.eyebrow{letter-spacing:1.7px}.stats{gap:14px;margin:20px 0 22px}.card{border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}.card:hover{box-shadow:0 18px 42px rgba(21,55,43,.11)}.stat-top{font-size:12px;letter-spacing:.2px}.statnum{font-size:34px;letter-spacing:-1.5px;color:var(--accent);margin-top:12px}.ic{width:40px;height:40px;border-radius:13px;background:var(--panel2);color:var(--accent);font-size:17px}.statnote{margin-top:3px}.cols{gap:18px;grid-template-columns:1.3fr .9fr}.sectiontitle{font-size:17px;letter-spacing:-.3px}.quick{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.quick button{min-height:116px;padding:17px;border:1px solid var(--line);border-radius:17px;background:var(--panel2);transition:.18s}.quick button:hover{background:color-mix(in srgb,var(--accent) 9%,var(--panel));border-color:var(--accent);transform:translateY(-3px)}.quick button:first-child{background:var(--accent);color:#fff;border-color:var(--accent)}.quick button:first-child span{color:#e2fff6}.quick b{font-size:14px}.quick span{display:block;line-height:1.4;margin-top:4px}.progress,.bar{height:9px;border-radius:20px}.progress i,.bar i{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.btn,.pill,.iconbtn{border-radius:13px;font-weight:750}.btn.primary{background:var(--accent);border-color:var(--accent);box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 24%,transparent)}.btn.primary:hover{filter:brightness(1.07)}.field{border-radius:13px;padding:13px 14px;background:var(--panel)}.item{border-radius:15px;padding:14px}.tag{border-radius:8px;letter-spacing:.3px}.view .card+.card{margin-top:16px}.question{font-size:21px}.option{border-radius:15px;padding:16px}.option.selected{border-width:2px}.palette button{border-radius:11px;padding:11px 0}.mobilebar{background:var(--panel);border:1px solid var(--line);border-bottom:0;box-shadow:0 -10px 35px rgba(20,50,40,.08);padding-top:10px}.mobilebar button{font-size:10px;font-weight:650;min-width:54px}.mobilebar button.active{color:var(--accent)}.mobilebar button.active span{background:var(--panel2);border-radius:11px;padding:2px 13px}.toast{border-radius:14px}
+[data-theme=dark] .heading>div:first-child{background:linear-gradient(115deg,#102c25 0%,#155a49 62%,#087f68 100%)}
+@media(max-width:900px){.top{height:68px;padding:0 16px}.layout{grid-template-columns:1fr}.main{padding:18px 15px 100px}.heading{display:flex;flex-direction:column;align-items:stretch;gap:12px}.heading>div:first-child{min-height:135px;padding:20px;border-radius:19px}.heading>.btn{width:100%}.stats{gap:10px}.cols{grid-template-columns:1fr}.card{padding:17px}.quick{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.quick button{padding:12px 10px;min-height:112px}.statnum{font-size:29px}}
+@media(max-width:440px){.brand{font-size:14px}.brand small{font-size:9px}.topright{gap:6px}.topright .btn{padding:9px 10px}.quick{grid-template-columns:1fr}.quick button{min-height:74px;display:grid;grid-template-columns:28px 1fr;align-items:center;text-align:left;column-gap:9px}.quick button>b{margin:0}.quick button>span{grid-column:2;margin-top:-18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.statnum{font-size:26px}.card{border-radius:17px}.mobilebar button{min-width:0}.heading .h1{font-size:25px}}
+
+</style>
 </head>
 <body>
 <div class="app">
 <header class="top">
- <div class="brand"><div class="logo">N</div><div>NEET Practice Lab<small>YOUR PERSONAL PREP SPACE · 2.1</small></div></div>
+ <div class="brand"><div class="logo">N</div><div>NEET Practice Lab<small>YOUR PERSONAL PREP SPACE · 2.2</small></div></div>
  <div class="topright"><span class="pill" id="cloudStatus">● Local mode</span><button class="iconbtn" id="themeBtn" aria-label="Toggle theme">☾</button><button class="btn" id="loginBtn">Sign in</button></div>
 </header>
 <div class="layout">
