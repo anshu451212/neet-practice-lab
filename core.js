@@ -1,5 +1,9 @@
 /* NEET Practice Lab core: deterministic validation, scoring and analytics. */
 export const SCHEMA_VERSION = 3;
+export function normalizeOcrLanguage(value = 'eng') {
+  return ['eng', 'hin', 'eng+hin'].includes(value) ? value : 'eng';
+}
+
 const str = (v, max = 500) => typeof v === 'string' ? v.trim().slice(0, max) : '';
 const num = (v, fallback = 0) => Number.isFinite(Number(v)) ? Number(v) : fallback;
 const id = () => globalThis.crypto?.randomUUID?.() || `id-${Date.now()}-${Math.random().toString(36).slice(2)}`;

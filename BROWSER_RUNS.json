@@ -1,47 +1,15 @@
 {
-  "suite": "Chromium browser smoke run, Android viewport emulation",
-  "requested_runs": 3,
-  "completed_runs": 3,
-  "all_passed": true,
-  "runs": [
-    {
-      "run": 1,
-      "returncode": 0,
-      "completed": true,
-      "browser": "Chromium headless, Android viewport 390x844 (localStorage shim; network libraries stubbed)",
-      "runtime_issues": [],
-      "test_summary": {
-        "correct": 1,
-        "wrong": 1,
-        "skipped": 2,
-        "answer_change_events": 2
-      }
-    },
-    {
-      "run": 2,
-      "returncode": 0,
-      "completed": true,
-      "browser": "Chromium headless, Android viewport 390x844 (localStorage shim; network libraries stubbed)",
-      "runtime_issues": [],
-      "test_summary": {
-        "correct": 1,
-        "wrong": 1,
-        "skipped": 2,
-        "answer_change_events": 2
-      }
-    },
-    {
-      "run": 3,
-      "returncode": 0,
-      "completed": true,
-      "browser": "Chromium headless, Android viewport 390x844 (localStorage shim; network libraries stubbed)",
-      "runtime_issues": [],
-      "test_summary": {
-        "correct": 1,
-        "wrong": 1,
-        "skipped": 2,
-        "answer_change_events": 2
-      }
-    }
-  ]
+  "release": "3.1.0",
+  "status": "blocked_by_execution_environment",
+  "attempted_viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "attempts": [
+    "Chromium local HTTP navigation",
+    "Chromium file URL navigation"
+  ],
+  "result": "ERR_BLOCKED_BY_ADMINISTRATOR",
+  "interactive_browser_pass": false,
+  "note": "No browser interactions are claimed as passed. Firebase, PDF.js/Tesseract CDN execution and real Android-device behavior remain unverified."
 }

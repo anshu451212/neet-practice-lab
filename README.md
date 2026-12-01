@@ -1,8 +1,21 @@
-# NEET Practice Lab 3.0
+# NEET Practice Lab 3.1.0
 
 A mobile-first, Android-installable NEET practice PWA. This replacement package adds detailed test-attempt records, expanded performance analytics, NCERT textbook catalogue links, a small prebuilt NCERT-style starter bank, safer imports, local PDF storage, Google/Firebase sync hooks, and a restricted service-worker cache.
 
 > **Honest scope note:** this is an installable Progressive Web App (PWA), not a signed native Android APK. The starter bank currently contains 24 original NCERT-style questions (four per Class 11/12 × Physics/Chemistry/Biology combination). They are not official NEET PYQs and are not a complete syllabus bank. Do not treat generated starter content as an authoritative answer key without checking it against NCERT and a trusted teacher/source.
+
+## Pages in 3.1.0
+
+- Dashboard
+- Test centre
+- Question bank — searchable and filterable
+- NCERT library — official Class 11/12 PCB links
+- PDF library — local PDF storage and extraction/OCR workflow
+- Alerts & reminders — in-app study reminders (push is not enabled)
+- Analytics
+- Settings and account backup
+
+See `LAYERED_IMPLEMENTATION_PLAN.md` for the next development layers and `QA_REPORT.md` for exactly what was and was not tested.
 
 ## Replace the GitHub Pages project
 
@@ -31,7 +44,7 @@ If the prior version remains visible, update the deployed files and refresh the 
 
 ## NCERT textbooks (Classes 11 and 12 · PCB)
 
-The Study Library includes links for all six combinations: Class 11/12 Physics, Chemistry and Biology. Each link opens the official NCERT textbook catalogue; select the class, subject and language there, download the textbook or chapter PDF, then use **Add PDF** in this app. ePathshala is also linked as an official NCERT/CIET e-book source.
+The Study Library includes subject-specific official NCERT catalogue links for all six combinations: Class 11/12 Physics, Chemistry and Biology. Physics and Chemistry include separate Part I and Part II links; Biology links to its book page. Choose the language on NCERT, open the chapter or complete-book PDF, then use **Add PDF** in this app. ePathshala is also linked as an official NCERT/CIET e-book source.
 
 The project intentionally links to the official sources instead of bundling or re-hosting NCERT PDFs. Check the current NCERT terms and use its own download links; do not redistribute textbook files from this repository without permission.
 
@@ -65,7 +78,7 @@ Analytics are based only on saved attempts. A topic or chapter without tagged qu
 
 ## PDF extraction and OCR
 
-PDF.js extracts selectable text. Pages with little extracted text can be sent through Tesseract's English OCR model. The PDF/OCR libraries and OCR model are external CDN resources, so first use requires an internet connection. OCR accuracy varies with scan quality, page orientation, diagrams and mathematical notation; always verify extracted formulas and symbols. This app extracts text for revision and prompt preparation; it is not a full PDF annotation suite.
+PDF.js extracts selectable text. Pages with little extracted text can be sent through Tesseract OCR using the selected English, Hindi or English + Hindi model. The PDF/OCR libraries and OCR model are external CDN resources, so first use requires an internet connection. OCR accuracy varies with scan quality, page orientation, diagrams and mathematical notation; always verify extracted formulas and symbols. This app extracts text for revision and prompt preparation; it is not a full PDF annotation suite.
 
 ## Free-tier and platform notes
 

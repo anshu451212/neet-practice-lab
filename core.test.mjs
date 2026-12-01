@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeQuestion, normalizeQuestionSet, createAttemptRecord, normalizeAttempt, validateBackup, buildAnalytics, restoreActiveSession } from './core.js';
+import { normalizeOcrLanguage, normalizeQuestion, normalizeQuestionSet, createAttemptRecord, normalizeAttempt, validateBackup, buildAnalytics, restoreActiveSession } from './core.js';
 
 const q = (id, subject='Physics', chapter='Kinematics', selected=0, answer=0) => ({
   id, classLevel:'11', subject, chapter, topic:'Motion', difficulty:'Medium', sourceType:'ai-generated-ncert-style',
@@ -107,4 +107,13 @@ test('question snapshots without an answer key are marked ungraded, not incorrec
   const metrics=buildAnalytics([attempt]);
   assert.equal(metrics.ungraded,1);
   assert.equal(metrics.attempted,0);
+});
+
+
+test('OCR language selection supports English, Hindi and bilingual scans safely', () => {
+  assert.equal(normalizeOcrLanguage('eng'), 'eng');
+  assert.equal(normalizeOcrLanguage('hin'), 'hin');
+  assert.equal(normalizeOcrLanguage('eng+hin'), 'eng+hin');
+  assert.equal(normalizeOcrLanguage('unknown'), 'eng');
+  assert.equal(normalizeOcrLanguage(null), 'eng');
 });

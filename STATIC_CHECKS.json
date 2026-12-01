@@ -1,10 +1,46 @@
 {
-  "node_check_core_js": "passed",
-  "node_check_inline_app_module": "passed",
-  "node_check_service_worker": "passed",
-  "manifest_json_parse": "passed",
-  "svg_xml_parse": "passed",
-  "embedded_private_key_scan": "no private key/service account credentials detected",
-  "firebase_config": "placeholder values only; live Firebase not configured",
-  "reviewed_dynamic_html_sinks": "escaped or populated from normalized/derived values; XSS browser fixture did not execute"
+  "release": "3.1.0",
+  "node_check": {
+    "core.js": "passed",
+    "sw.js": "passed",
+    "inline_module": "passed"
+  },
+  "unit_and_page_tests": {
+    "command": "node --test core.test.mjs qa/pages.test.mjs",
+    "passed": 18,
+    "failed": 0
+  },
+  "regression": {
+    "command": "node qa/run-100.mjs",
+    "repetitions": 100,
+    "tests_per_run": 18,
+    "passed_cases": 1800,
+    "failed_cases": 0,
+    "inner_property_iterations": 10000
+  },
+  "html": {
+    "views": [
+      "alerts",
+      "analytics",
+      "bank",
+      "home",
+      "library",
+      "ncert",
+      "settings",
+      "tests"
+    ],
+    "navigation_destinations": [
+      "alerts",
+      "analytics",
+      "bank",
+      "home",
+      "library",
+      "ncert",
+      "settings",
+      "tests"
+    ],
+    "missing_navigation_views": [],
+    "duplicate_ids": []
+  },
+  "manifest": "valid JSON"
 }
