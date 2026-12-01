@@ -1,0 +1,10 @@
+{
+  "node_check_core_js": "passed",
+  "node_check_inline_app_module": "passed",
+  "node_check_service_worker": "passed",
+  "manifest_json_parse": "passed",
+  "svg_xml_parse": "passed",
+  "embedded_private_key_scan": "no private key/service account credentials detected",
+  "firebase_config": "placeholder values only; live Firebase not configured",
+  "reviewed_dynamic_html_sinks": "escaped or populated from normalized/derived values; XSS browser fixture did not execute"
+}

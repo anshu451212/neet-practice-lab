@@ -1,8 +1,128 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
     match /users/{userId}/backups/{backupId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.keys().hasOnly([
+          'schemaVersion', 'questionCount', 'testAttemptCount', 'lastSyncedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'schemaVersion', 'questionCount', 'testAttemptCount', 'lastSyncedAt'
+        ])
+        && request.resource.data.schemaVersion == 3
+        && request.resource.data.questionCount is int
+        && request.resource.data.questionCount >= 0
+        && request.resource.data.testAttemptCount is int
+        && request.resource.data.testAttemptCount >= 0
+        && request.resource.data.lastSyncedAt is string;
+    }
+
+    match /users/{userId}/questionBank/{questionId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.keys().hasOnly([
+          'id', 'classLevel', 'subject', 'chapter', 'topic', 'difficulty',
+          'sourceType', 'pyqYear', 'ncertReference', 'question', 'options',
+          'answer', 'explanation'
+        ])
+        && request.resource.data.keys().hasAll([
+          'id', 'classLevel', 'subject', 'chapter', 'topic', 'difficulty',
+          'sourceType', 'pyqYear', 'ncertReference', 'question', 'options',
+          'answer', 'explanation'
+        ])
+        && request.resource.data.id == questionId
+        && request.resource.data.classLevel in ['', '11', '12']
+        && request.resource.data.subject is string
+        && request.resource.data.subject.size() <= 40
+        && request.resource.data.chapter is string
+        && request.resource.data.chapter.size() <= 120
+        && request.resource.data.question is string
+        && request.resource.data.question.size() >= 3
+        && request.resource.data.question.size() <= 5000
+        && request.resource.data.options is list
+        && request.resource.data.options.size() == 4
+        && request.resource.data.answer is int
+        && request.resource.data.answer >= 0
+        && request.resource.data.answer <= 3
+        && request.resource.data.sourceType in [
+          'pyq', 'ai-generated-ncert-style', 'ncert-derived', 'user-imported', 'sample'
+        ];
+    }
+
+    match /users/{userId}/testAttempts/{attemptId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.keys().hasOnly([
+          'attemptId', 'testId', 'attemptNumber', 'title', 'testType', 'mode',
+          'classLevel', 'subjectFilter', 'chapterFilter', 'difficultyFilter',
+          'date', 'startedAt', 'submittedAt', 'plannedDurationSeconds',
+          'elapsedSeconds', 'totalSeconds', 'total', 'attempted', 'correct',
+          'wrong', 'skipped', 'ungraded', 'correctMarks', 'wrongMarks', 'score', 'maxScore',
+          'accuracy', 'scorePercent', 'autoSubmitted'
+        ])
+        && request.resource.data.keys().hasAll([
+          'attemptId', 'testId', 'attemptNumber', 'title', 'testType', 'mode',
+          'classLevel', 'subjectFilter', 'chapterFilter', 'difficultyFilter',
+          'date', 'startedAt', 'submittedAt', 'plannedDurationSeconds',
+          'elapsedSeconds', 'totalSeconds', 'total', 'attempted', 'correct',
+          'wrong', 'skipped', 'ungraded', 'correctMarks', 'wrongMarks', 'score', 'maxScore',
+          'accuracy', 'scorePercent', 'autoSubmitted'
+        ])
+        && request.resource.data.attemptId == attemptId
+        && request.resource.data.total is int
+        && request.resource.data.total >= 0
+        && request.resource.data.correct is int
+        && request.resource.data.wrong is int
+        && request.resource.data.skipped is int
+        && request.resource.data.correctMarks is number
+        && request.resource.data.wrongMarks is number
+        && request.resource.data.score is number;
+
+      match /questions/{questionIndex} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.keys().hasOnly([
+            'questionId', 'classLevel', 'subject', 'chapter', 'topic',
+            'difficulty', 'sourceType', 'pyqYear', 'ncertReference',
+            'question', 'options', 'answer', 'selected', 'marked', 'status',
+            'isCorrect', 'seconds', 'answerChanges', 'explanation'
+          ])
+          && request.resource.data.keys().hasAll([
+            'questionId', 'classLevel', 'subject', 'chapter', 'topic',
+            'difficulty', 'sourceType', 'pyqYear', 'ncertReference',
+            'question', 'options', 'answer', 'selected', 'marked', 'status',
+            'isCorrect', 'seconds', 'answerChanges', 'explanation'
+          ])
+          && request.resource.data.options is list
+          && request.resource.data.options.size() == 4
+          && request.resource.data.status in ['correct', 'incorrect', 'skipped', 'ungraded']
+          && request.resource.data.marked is bool
+          && request.resource.data.seconds is number
+          && request.resource.data.answerChanges is list
+          && request.resource.data.answerChanges.size() <= 100
+          && (request.resource.data.answer == null || (request.resource.data.answer is int && request.resource.data.answer >= 0 && request.resource.data.answer <= 3))
+          && (request.resource.data.selected == null || (request.resource.data.selected is int && request.resource.data.selected >= 0 && request.resource.data.selected <= 3));
+      }
+
+      match /events/{eventId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.keys().hasOnly([
+            'type', 'questionId', 'from', 'to', 'marked', 'at', 'eventIndex'
+          ])
+          && request.resource.data.keys().hasAll(['type', 'questionId', 'at', 'eventIndex'])
+          && request.resource.data.type in ['answer-change', 'mark-toggle']
+          && request.resource.data.questionId is string
+          && request.resource.data.at is string
+          && request.resource.data.eventIndex is int
+          && (request.resource.data.type != 'mark-toggle' || request.resource.data.marked is bool)
+          && (request.resource.data.type != 'answer-change' || (request.resource.data.to is int && request.resource.data.to >= 0 && request.resource.data.to <= 3));
+      }
     }
   }
 }

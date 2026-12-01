@@ -1,9 +1,12 @@
 {
-  "name": "NEET Practice Lab 2.0",
+  "name": "NEET Practice Lab 3.0",
   "short_name": "NEET Lab",
+  "description": "NCERT-linked NEET practice, test history and performance analytics.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0d1020",
-  "theme_color": "#6257e8",
-  "icons": []
+  "background_color": "#f4f6fb",
+  "theme_color": "#102c25",
+  "orientation": "portrait",
+  "icons": [{"src":"icon.svg","sizes":"512x512","type":"image/svg+xml","purpose":"any"}]
 }

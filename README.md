@@ -1,33 +1,72 @@
-# NEET Practice Lab 2.2 — Complete replacement package
+# NEET Practice Lab 3.0
 
-This package contains the complete six-file GitHub Pages project: modern mobile-first interface, app shell, Firebase config template, Firestore rules, and service worker.
+A mobile-first, Android-installable NEET practice PWA. This replacement package adds detailed test-attempt records, expanded performance analytics, NCERT textbook catalogue links, a small prebuilt NCERT-style starter bank, safer imports, local PDF storage, Google/Firebase sync hooks, and a restricted service-worker cache.
 
-## Replace the repository files
-1. Download and extract this ZIP on your Android device or computer.
-2. Open your GitHub repository `Anshu451212/neet-practice-lab`.
-3. Replace the repository-root files with the six files from this folder. Upload all six files together and allow GitHub to replace files with the same names.
-4. Before committing, open `firebase-config.js` and put back your own Firebase Web App values from Firebase Console → Project settings → Your apps. The included file is only a placeholder template.
-5. Commit the changes to the branch/folder used by GitHub Pages (usually `main` and `/root`).
-6. Open your GitHub Pages app and refresh. If the old interface remains, clear the site's cached data or unregister the old service worker, then reload.
+> **Honest scope note:** this is an installable Progressive Web App (PWA), not a signed native Android APK. The starter bank currently contains 24 original NCERT-style questions (four per Class 11/12 × Physics/Chemistry/Biology combination). They are not official NEET PYQs and are not a complete syllabus bank. Do not treat generated starter content as an authoritative answer key without checking it against NCERT and a trusted teacher/source.
 
-## Files included
-- `index.html` — modern interface and app logic
-- `manifest.webmanifest` — installable web app metadata
-- `sw.js` — service worker and cache
-- `firebase-config.js` — Firebase Web App config template (must be filled with your project values)
-- `firestore.rules` — per-user Firestore rules
-- `README.md` — setup instructions
+## Replace the GitHub Pages project
 
-## Firebase setup reminders
-- Enable Google in Firebase Authentication.
-- Add your GitHub Pages hostname to Firebase Authentication → Settings → Authorized domains.
-- Create Firestore and publish the included rules.
-- Keep your real Firebase Web App config in `firebase-config.js`. Firebase web config is intended for client apps; never upload service-account JSON or admin credentials.
+1. Download and extract the ZIP.
+2. Replace the files in the root of `Anshu451212/neet-practice-lab` with the files in this folder. Include `core.js` and `icon.svg`; they are now required by the app.
+3. Open `firebase-config.js` and replace the placeholder values with the **Firebase Web App config** from Firebase Console → Project settings → Your apps. It is normal for this web config to be visible in a client app. Never add a service-account JSON, private key, or admin credential.
+4. In Firebase Authentication, enable Google sign-in and add the exact GitHub Pages hostname under Authorized domains.
+5. Create Firestore and publish the included `firestore.rules` rules.
+6. Commit the replacement files to the branch/folder used by GitHub Pages (commonly `main` and the repository root).
+7. Open the site over HTTPS, refresh, then use the browser menu → **Add to Home screen** / **Install app** on Android Chrome.
 
-## Data and PDF note
-PDF files remain stored locally in the browser on the device. The existing cloud sync backs up supported app data such as questions, tests, and settings; it does not upload the PDF binaries. PDF.js and Tesseract OCR require an internet connection to load their libraries on first use. Browser storage can be cleared by the user or browser, so export backups regularly.
+If the prior version remains visible, update the deployed files and refresh the site after the new service worker activates. The v3 service worker caches only the app shell; it does not cache Firebase requests, external downloads, or user PDFs.
 
-This is an Android-friendly installable web app hosted on GitHub Pages, not a native APK. Firebase free-tier quotas and terms may change.
+## Files
 
+- `index.html` — app interface and runtime logic
+- `core.js` — validated question/attempt models, backup validation, active-session recovery, scoring, analytics
+- `core.test.mjs` — Node built-in regression tests (`node --test core.test.mjs`)
+- `qa/run-100.mjs` — repeat the complete regression suite 100 times (`node qa/run-100.mjs`)
+- `BROWSER_RUNS.json` and `STATIC_CHECKS.json` — recorded dry-run and static-check results
+- `firebase-config.js` — Firebase Web App configuration template
+- `firestore.rules` — per-user Firestore rules for backups, question-bank items, attempt summaries, question snapshots and event records
+- `sw.js` — app-shell-only service worker
+- `manifest.webmanifest` and `icon.svg` — install metadata and icon
+- `QA_REPORT.md` — executed test summary and remaining limitations
 
-Visual redesign: a distinct deep-green and mint study workspace, large welcome banner, cleaner action tiles, revised cards and mobile navigation. Existing application logic and feature IDs are retained.
+## NCERT textbooks (Classes 11 and 12 · PCB)
+
+The Study Library includes links for all six combinations: Class 11/12 Physics, Chemistry and Biology. Each link opens the official NCERT textbook catalogue; select the class, subject and language there, download the textbook or chapter PDF, then use **Add PDF** in this app. ePathshala is also linked as an official NCERT/CIET e-book source.
+
+The project intentionally links to the official sources instead of bundling or re-hosting NCERT PDFs. Check the current NCERT terms and use its own download links; do not redistribute textbook files from this repository without permission.
+
+## Question bank and tests
+
+- Load the 24 built-in original NCERT-style questions from **Test centre → Load prebuilt NCERT-style bank**.
+- Create tests by class, subject, chapter and difficulty; choose timed/untimed mode, question count and the NEET (+4/−1) or custom marking scheme.
+- Import your own trusted question sets as a JSON array. Each question should contain `question`, four `options`, and an integer `answer` from 0 to 3. Tags such as `classLevel`, `subject`, `chapter`, `topic`, `difficulty`, `sourceType`, `pyqYear`, `ncertReference` and `explanation` are supported.
+- `sourceType: "pyq"` is a user-provided source label; the app does not independently authenticate uploaded PYQs. Keep authentic previous-year questions distinct from generated practice questions.
+- The **Create question-generation prompt** tool can prepare an NCERT-grounded prompt from extracted PDF text. This package does not call a paid AI API or generate new content in the background. Use an AI service you already have access to, review the result, then import its JSON.
+
+## What every submitted test stores
+
+Each attempt has a unique attempt ID, reusable test ID, attempt number, title/type, selected filters, mode, timestamps, planned/elapsed duration, marking scheme, score, maximum score, accuracy, and auto-submit status. It also stores a question-by-question snapshot: question text/options, class, subject, chapter/topic, difficulty/source tags, NCERT reference, correct and selected answers, correct/incorrect/skipped/ungraded status, review flag, time spent, answer-change history, and explanation. Answer-change and mark-toggle events are separately recorded.
+
+Older attempts are retained as separate records. Imported summary scores are recalculated from saved question snapshots when those snapshots exist, instead of trusting editable summary fields.
+
+## Analytics
+
+The analytics page calculates overall and per-attempt results, average score, best accuracy, time spent, class/subject/chapter/topic performance, difficulty/source performance, correct/incorrect/skipped/ungraded counts, answer-change totals, repeated incorrect questions, time bands, per-status time averages, weak-question review priorities and a recent attempt timeline. Individual reports show the saved question snapshot and answer-change details.
+
+Analytics are based only on saved attempts. A topic or chapter without tagged question attempts will not produce meaningful coverage data. Do not interpret a small starter-bank sample as a predictive NEET rank.
+
+## Data storage, sync and backup
+
+- Questions, test attempts and settings are stored in browser local storage. Active test answers, answer-change logs, timer state and the current question index are persisted so an interrupted practice session can be recovered.
+- PDF binaries are stored in IndexedDB on the current device. PDFs are not uploaded to Firebase and are not embedded in the JSON backup; keep a separate copy of original PDFs when moving devices.
+- With Firebase configured and Google sign-in enabled, **Sync now** merges local and remote question-bank items and attempt records. Each submitted attempt is represented by a small summary document plus separate per-question and event documents, avoiding one oversized Firestore document. The rules restrict records to the authenticated user's own path.
+- The current sync merges records; deleting a question locally does not automatically delete the remote copy. Use the account's Firebase console to manage cloud data deliberately.
+- Export JSON backups regularly. Restore accepts validated backup JSON up to 50 MB. Individual question imports are limited to 10 MB; question imports are capped at 10,000 items. The app currently accepts PDFs up to 80 MB and caps text/OCR processing at 1,200 pages.
+
+## PDF extraction and OCR
+
+PDF.js extracts selectable text. Pages with little extracted text can be sent through Tesseract's English OCR model. The PDF/OCR libraries and OCR model are external CDN resources, so first use requires an internet connection. OCR accuracy varies with scan quality, page orientation, diagrams and mathematical notation; always verify extracted formulas and symbols. This app extracts text for revision and prompt preparation; it is not a full PDF annotation suite.
+
+## Free-tier and platform notes
+
+The app itself is static and can be hosted on GitHub Pages. Firebase Spark has quotas and service limits; usage beyond its current free allowances may not remain free. Check the provider's current pricing and quotas before large-scale use. A PWA installation is not a Play Store APK; native packaging/signing is not included in this source package.

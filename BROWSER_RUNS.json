@@ -1,0 +1,47 @@
+{
+  "suite": "Chromium browser smoke run, Android viewport emulation",
+  "requested_runs": 3,
+  "completed_runs": 3,
+  "all_passed": true,
+  "runs": [
+    {
+      "run": 1,
+      "returncode": 0,
+      "completed": true,
+      "browser": "Chromium headless, Android viewport 390x844 (localStorage shim; network libraries stubbed)",
+      "runtime_issues": [],
+      "test_summary": {
+        "correct": 1,
+        "wrong": 1,
+        "skipped": 2,
+        "answer_change_events": 2
+      }
+    },
+    {
+      "run": 2,
+      "returncode": 0,
+      "completed": true,
+      "browser": "Chromium headless, Android viewport 390x844 (localStorage shim; network libraries stubbed)",
+      "runtime_issues": [],
+      "test_summary": {
+        "correct": 1,
+        "wrong": 1,
+        "skipped": 2,
+        "answer_change_events": 2
+      }
+    },
+    {
+      "run": 3,
+      "returncode": 0,
+      "completed": true,
+      "browser": "Chromium headless, Android viewport 390x844 (localStorage shim; network libraries stubbed)",
+      "runtime_issues": [],
+      "test_summary": {
+        "correct": 1,
+        "wrong": 1,
+        "skipped": 2,
+        "answer_change_events": 2
+      }
+    }
+  ]
+}
